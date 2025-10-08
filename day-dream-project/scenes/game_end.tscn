@@ -1,0 +1,462 @@
+[gd_scene load_steps=11 format=3 uid="uid://cyf4jvfglw6c2"]
+
+[ext_resource type="Texture2D" uid="uid://cnt2bj8dy2lni" path="res://sprites/world_tileset.png" id="1_s7s1j"]
+[ext_resource type="Texture2D" uid="uid://d4mbpavwi4mtj" path="res://sprites/knight.png" id="1_tqrak"]
+[ext_resource type="FontFile" uid="uid://b4tvi76a454vs" path="res://fonts/PixelOperator8-Bold.ttf" id="2_hr20t"]
+[ext_resource type="Texture2D" uid="uid://dnqyrv51buj77" path="res://sprites/knight2.png" id="3_bjp3d"]
+
+[sub_resource type="GDScript" id="GDScript_c6nph"]
+script/source = "extends Node2D
+
+@onready var score1: Label = $Label4
+@onready var score2: Label = $Label5
+
+func  _ready() -> void:
+	score1.text = \"- \" + str(Global.player1_score)
+	score2.text = \"- \" + str(Global.player2_score)
+
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file(\"res://scenes/game.tscn\")
+	Global.player1_score = 0
+	Global.player2_score = 0
+"
+
+[sub_resource type="Animation" id="Animation_bjp3d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.26666668)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label4:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.26666668)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("P1:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.35686275)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("P2:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.35686275)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Label3:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.26666668)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Label5:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.26666668)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("TileMap:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.2)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Button:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.3529412)]
+}
+
+[sub_resource type="Animation" id="Animation_tqrak"]
+resource_name = "new_animation"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.26666668), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label4:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.26666668), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("P1:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.35686275), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("P2:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.35686275), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Label3:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.26666668), Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Label5:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.26666668), Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("TileMap:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.2), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Button:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.3529412), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c6nph"]
+_data = {
+&"RESET": SubResource("Animation_bjp3d"),
+&"new_animation": SubResource("Animation_tqrak")
+}
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tqrak"]
+texture = ExtResource("1_s7s1j")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+3:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+0:8/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+0:9/0 = 0
+1:9/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+5:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+0:10/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+6:10/0 = 0
+0:11/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+0:12/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+4:12/0 = 0
+0:13/0 = 0
+1:13/0 = 0
+2:13/0 = 0
+3:13/0 = 0
+4:13/0 = 0
+5:13/0 = 0
+0:14/0 = 0
+1:14/0 = 0
+2:14/0 = 0
+3:14/0 = 0
+4:14/0 = 0
+0:15/0 = 0
+1:15/0 = 0
+2:15/0 = 0
+3:15/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_bjp3d"]
+physics_layer_0/collision_layer = 4
+physics_layer_0/collision_mask = 7
+sources/1 = SubResource("TileSetAtlasSource_tqrak")
+
+[node name="GameEnd" type="Node2D"]
+script = SubResource("GDScript_c6nph")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_c6nph")
+}
+autoplay = "new_animation"
+
+[node name="P1" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.35686275)
+z_index = 1
+position = Vector2(36.999992, -60.000008)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_tqrak")
+region_enabled = true
+region_rect = Rect2(9, 9, 13, 11)
+
+[node name="Label2" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0.26666668)
+z_index = 1
+offset_left = -94.0
+offset_top = -67.0
+offset_right = 14.0
+offset_bottom = -44.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("2_hr20t")
+text = "Player1"
+
+[node name="Label4" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0.26666668)
+z_index = 1
+offset_left = 57.0
+offset_top = -67.0
+offset_right = 165.0
+offset_bottom = -44.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("2_hr20t")
+text = "- 0"
+
+[node name="P2" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0.35686275)
+z_index = 1
+position = Vector2(35.999992, -10)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("3_bjp3d")
+region_enabled = true
+region_rect = Rect2(9, 9, 13, 11)
+
+[node name="Label3" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0.26666668)
+z_index = 1
+offset_left = -95.0
+offset_top = -18.0
+offset_right = 13.0
+offset_bottom = 5.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("2_hr20t")
+text = "Player2"
+
+[node name="Label5" type="Label" parent="."]
+modulate = Color(1, 1, 1, 0.26666668)
+z_index = 1
+offset_left = 56.0
+offset_top = -18.0
+offset_right = 164.0
+offset_bottom = 5.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("2_hr20t")
+text = "- 0 "
+
+[node name="TileMap" type="TileMap" parent="."]
+modulate = Color(1, 1, 1, 0.2)
+position = Vector2(0, 16)
+tile_set = SubResource("TileSet_bjp3d")
+format = 2
+layer_0/name = "Background"
+layer_0/tile_data = PackedInt32Array(-458764, 1, 9, -393228, 1, 9, -327692, 1, 10, -262156, 1, 11, -196620, 1, 11, -131084, 1, 11, -65548, 1, 11, -12, 1, 12, 65524, 1, 13, 131060, 1, 13, 196596, 1, 13, 262132, 1, 14, 327668, 1, 15, 393204, 1, 15, -458763, 1, 9, -393227, 1, 9, -327691, 1, 10, -262155, 1, 11, -196619, 1, 11, -131083, 1, 11, -65547, 1, 11, -11, 1, 12, 65525, 1, 13, 131061, 1, 13, 196597, 1, 13, 262133, 1, 14, 327669, 1, 15, 393205, 1, 15, -458762, 1, 9, -393226, 1, 9, -327690, 1, 10, -262154, 1, 11, -196618, 1, 11, -131082, 1, 11, -65546, 1, 11, -10, 1, 12, 65526, 1, 13, 131062, 1, 13, 196598, 1, 13, 262134, 1, 14, 327670, 1, 15, 393206, 1, 15, -458761, 1, 9, -393225, 1, 9, -327689, 1, 10, -262153, 1, 11, -196617, 1, 11, -131081, 1, 11, -65545, 1, 11, -9, 1, 12, 65527, 1, 13, 131063, 1, 13, 196599, 1, 13, 262135, 1, 14, 327671, 1, 15, 393207, 1, 15, -458760, 1, 9, -393224, 1, 9, -327688, 1, 10, -262152, 1, 11, -196616, 1, 11, -131080, 1, 11, -65544, 1, 11, -8, 1, 12, 65528, 1, 13, 131064, 1, 13, 196600, 1, 13, 262136, 1, 14, 327672, 1, 15, 393208, 1, 15, -458759, 1, 9, -393223, 1, 9, -327687, 1, 10, -262151, 1, 11, -196615, 1, 11, -131079, 1, 11, -65543, 1, 11, -7, 1, 12, 65529, 1, 13, 131065, 1, 13, 196601, 1, 13, 262137, 1, 14, 327673, 1, 15, 393209, 1, 15, -458758, 196609, 9, -393222, 196609, 9, -327686, 196609, 10, -262150, 196609, 11, -196614, 196609, 11, -131078, 196609, 11, -65542, 196609, 11, -6, 196609, 12, 65530, 196609, 13, 131066, 196609, 13, 196602, 196609, 13, 262138, 196609, 14, 327674, 196609, 15, 393210, 196609, 15, -458757, 196609, 9, -393221, 196609, 9, -327685, 196609, 10, -262149, 196609, 11, -196613, 196609, 11, -131077, 196609, 11, -65541, 196609, 11, -5, 196609, 12, 65531, 196609, 13, 131067, 196609, 13, 196603, 196609, 13, 262139, 196609, 14, 327675, 196609, 15, 393211, 196609, 15, -458756, 196609, 9, -393220, 196609, 9, -327684, 196609, 10, -262148, 196609, 11, -196612, 196609, 11, -131076, 196609, 11, -65540, 196609, 11, -4, 196609, 12, 65532, 196609, 13, 131068, 196609, 13, 196604, 196609, 13, 262140, 196609, 14, 327676, 196609, 15, 393212, 196609, 15, -458755, 196609, 9, -393219, 196609, 9, -327683, 196609, 10, -262147, 196609, 11, -196611, 196609, 11, -131075, 196609, 11, -65539, 196609, 11, -3, 196609, 12, 65533, 196609, 13, 131069, 196609, 13, 196605, 196609, 13, 262141, 196609, 14, 327677, 196609, 15, 393213, 196609, 15, -458754, 196609, 9, -393218, 196609, 9, -327682, 196609, 10, -262146, 196609, 11, -196610, 196609, 11, -131074, 196609, 11, -65538, 196609, 11, -2, 196609, 12, 65534, 196609, 13, 131070, 196609, 13, 196606, 196609, 13, 262142, 196609, 14, 327678, 196609, 15, 393214, 196609, 15, -458753, 196609, 9, -393217, 196609, 9, -327681, 196609, 10, -262145, 196609, 11, -196609, 196609, 11, -131073, 196609, 11, -65537, 196609, 11, -1, 196609, 12, 65535, 196609, 13, 131071, 196609, 13, 196607, 196609, 13, 262143, 196609, 14, 327679, 196609, 15, 393215, 196609, 15, -524288, 65537, 9, -458752, 65537, 9, -393216, 65537, 10, -327680, 65537, 11, -262144, 65537, 11, -196608, 65537, 11, -131072, 65537, 11, -65536, 65537, 12, 0, 65537, 13, 65536, 65537, 13, 131072, 65537, 13, 196608, 65537, 14, 262144, 65537, 15, 327680, 65537, 15, -524287, 65537, 9, -458751, 65537, 9, -393215, 65537, 10, -327679, 65537, 11, -262143, 65537, 11, -196607, 65537, 11, -131071, 65537, 11, -65535, 65537, 12, 1, 65537, 13, 65537, 65537, 13, 131073, 65537, 13, 196609, 65537, 14, 262145, 65537, 15, 327681, 65537, 15, -524286, 65537, 9, -458750, 65537, 9, -393214, 65537, 10, -327678, 65537, 11, -262142, 65537, 11, -196606, 65537, 11, -131070, 65537, 11, -65534, 65537, 12, 2, 65537, 13, 65538, 65537, 13, 131074, 65537, 13, 196610, 65537, 14, 262146, 65537, 15, 327682, 65537, 15, -524285, 65537, 9, -458749, 65537, 9, -393213, 65537, 10, -327677, 65537, 11, -262141, 65537, 11, -196605, 65537, 11, -131069, 65537, 11, -65533, 65537, 12, 3, 65537, 13, 65539, 65537, 13, 131075, 65537, 13, 196611, 65537, 14, 262147, 65537, 15, 327683, 65537, 15, -524284, 65537, 9, -458748, 65537, 9, -393212, 65537, 10, -327676, 65537, 11, -262140, 65537, 11, -196604, 65537, 11, -131068, 65537, 11, -65532, 65537, 12, 4, 65537, 13, 65540, 65537, 13, 131076, 65537, 13, 196612, 65537, 14, 262148, 65537, 15, 327684, 65537, 15, -524283, 65537, 9, -458747, 65537, 9, -393211, 65537, 10, -327675, 65537, 11, -262139, 65537, 11, -196603, 65537, 11, -131067, 65537, 11, -65531, 65537, 12, 5, 65537, 13, 65541, 65537, 13, 131077, 65537, 13, 196613, 65537, 14, 262149, 65537, 15, 327685, 65537, 15, -524282, 131073, 9, -458746, 131073, 9, -393210, 131073, 10, -327674, 131073, 11, -262138, 131073, 11, -196602, 131073, 11, -131066, 131073, 11, -65530, 131073, 12, 6, 131073, 13, 65542, 131073, 13, 131078, 131073, 13, 196614, 131073, 14, 262150, 131073, 15, 327686, 131073, 15, -524281, 131073, 9, -458745, 131073, 9, -393209, 131073, 10, -327673, 131073, 11, -262137, 131073, 11, -196601, 131073, 11, -131065, 131073, 11, -65529, 131073, 12, 7, 131073, 13, 65543, 131073, 13, 131079, 131073, 13, 196615, 131073, 14, 262151, 131073, 15, 327687, 131073, 15, -524280, 131073, 9, -458744, 131073, 9, -393208, 131073, 10, -327672, 131073, 11, -262136, 131073, 11, -196600, 131073, 11, -131064, 131073, 11, -65528, 131073, 12, 8, 131073, 13, 65544, 131073, 13, 131080, 131073, 13, 196616, 131073, 14, 262152, 131073, 15, 327688, 131073, 15, -524279, 131073, 9, -458743, 131073, 9, -393207, 131073, 10, -327671, 131073, 11, -262135, 131073, 11, -196599, 131073, 11, -131063, 131073, 11, -65527, 131073, 12, 9, 131073, 13, 65545, 131073, 13, 131081, 131073, 13, 196617, 131073, 14, 262153, 131073, 15, 327689, 131073, 15, -524278, 131073, 9, -458742, 131073, 9, -393206, 131073, 10, -327670, 131073, 11, -262134, 131073, 11, -196598, 131073, 11, -131062, 131073, 11, -65526, 131073, 12, 10, 131073, 13, 65546, 131073, 13, 131082, 131073, 13, 196618, 131073, 14, 262154, 131073, 15, 327690, 131073, 15, -524277, 131073, 9, -458741, 131073, 9, -393205, 131073, 10, -327669, 131073, 11, -262133, 131073, 11, -196597, 131073, 11, -131061, 131073, 11, -65525, 131073, 12, 11, 131073, 13, 65547, 131073, 13, 131083, 131073, 13, 196619, 131073, 14, 262155, 131073, 15, 327691, 131073, 15)
+layer_1/name = "Foreground"
+layer_2/name = "Game"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+
+[node name="Button" type="Button" parent="."]
+modulate = Color(1, 1, 1, 0.3529412)
+offset_left = -94.0
+offset_top = 28.0
+offset_right = 96.0
+offset_bottom = 59.0
+theme_override_fonts/font = ExtResource("2_hr20t")
+text = "Restart Game"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
