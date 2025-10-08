@@ -188,10 +188,10 @@ distance = -47.0
 [node name="Level2" type="Node2D"]
 
 [node name="Player1" parent="." instance=ExtResource("2_y0kc7")]
-position = Vector2(0, 18)
+position = Vector2(9, 23)
 
 [node name="Player2" parent="." instance=ExtResource("3_ne2mo")]
-position = Vector2(30, 15)
+position = Vector2(39, 20)
 
 [node name="TileMap" type="TileMap" parent="."]
 position = Vector2(0, 16)

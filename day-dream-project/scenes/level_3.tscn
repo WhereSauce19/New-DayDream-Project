@@ -180,10 +180,10 @@ sources/0 = SubResource("TileSetAtlasSource_wae8j")
 [node name="Level3" type="Node2D"]
 
 [node name="Player1" parent="." instance=ExtResource("1_h23n6")]
-position = Vector2(45, 0)
+position = Vector2(47, -8)
 
 [node name="Player2" parent="." instance=ExtResource("2_uwxec")]
-position = Vector2(15, 0)
+position = Vector2(17, -8)
 
 [node name="TileMap" type="TileMap" parent="."]
 position = Vector2(0, 16)

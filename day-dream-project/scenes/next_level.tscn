@@ -14,6 +14,7 @@ func _on_body_entered(body: Node2D) -> void:
 size = Vector2(96, 57)
 
 [node name="next_level" type="Area2D"]
+collision_mask = 3
 script = SubResource("GDScript_v4186")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
